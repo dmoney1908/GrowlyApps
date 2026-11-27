@@ -1,0 +1,758 @@
+{
+  "schema_version": 2,
+  "version": "2026.11.26.3",
+  "note": "Growly's screen elements on Instagram's pages: for each, its choices in order (css, xpath, or role plus visible text), first choice first. The app has these built in; a copy published as selectors-v2.json in the GrowlyApps repo is layered over them (its choices are tried first).",
+  "pages": {
+    "login": {
+      "note": "Instagram's log in page (recorded: login-page)",
+      "markers": [
+        {
+          "css": "form input[type=\"password\"]"
+        },
+        {
+          "xpath": "//form[.//input[@name=\"email\" or @name=\"username\"]]"
+        }
+      ]
+    },
+    "login_refused": {
+      "note": "The log in page after a refused password (made up: login-wrong-password)",
+      "markers": [
+        {
+          "css": "[role=\"alert\"]"
+        },
+        {
+          "css": "#slfErrorAlert"
+        }
+      ]
+    },
+    "cookie_banner": {
+      "note": "The cookie dialog shown in some countries (made up: cookie-banner)",
+      "markers": [
+        {
+          "xpath": "//*[normalize-space(.)=\"Allow all cookies\"]"
+        }
+      ]
+    },
+    "security_code": {
+      "note": "The security code page after the password (made up: login-security-code)",
+      "markers": [
+        {
+          "css": "input[autocomplete=\"one-time-code\"]"
+        },
+        {
+          "css": "input[name=\"security_code\"]"
+        }
+      ]
+    },
+    "two_factor": {
+      "note": "The two-factor code page (made up: login-two-factor)",
+      "markers": [
+        {
+          "css": "input[name=\"verificationCode\"]"
+        },
+        {
+          "css": "input[autocomplete=\"one-time-code\"]"
+        }
+      ]
+    },
+    "save_login": {
+      "note": "'Save your login info?' after signing in (recorded: prompt-save-login-info)",
+      "markers": [
+        {
+          "xpath": "//*[normalize-space(text())=\"Save your login info?\"]"
+        }
+      ]
+    },
+    "notifications": {
+      "note": "'Turn on Notifications' after signing in (recorded: prompt-turn-on-notifications)",
+      "markers": [
+        {
+          "css": "[role=\"dialog\"]"
+        }
+      ]
+    },
+    "home": {
+      "note": "The home feed of the signed-in account (recorded: home-feed)",
+      "markers": [
+        {
+          "css": "svg[aria-label=\"Home\"]"
+        },
+        {
+          "css": "nav, [role=\"navigation\"]"
+        }
+      ]
+    },
+    "hashtag": {
+      "note": "A hashtag's posts (recorded: hashtag-page)",
+      "markers": [
+        {
+          "css": "main a[href*=\"/p/\"]"
+        }
+      ]
+    },
+    "location": {
+      "note": "A place's posts (recorded: location-page)",
+      "markers": [
+        {
+          "css": "main a[href*=\"/p/\"]"
+        }
+      ]
+    },
+    "post": {
+      "note": "A post on its own page (recorded: post-page)",
+      "markers": [
+        {
+          "css": "main svg[aria-label=\"Comment\"]"
+        },
+        {
+          "css": "main a[href*=\"/p/\"]"
+        }
+      ]
+    },
+    "profile": {
+      "note": "Another account's profile (recorded: profile-not-following, profile-following)",
+      "markers": [
+        {
+          "css": "main header"
+        },
+        {
+          "xpath": "//header//a[contains(@href, \"/followers\")]"
+        }
+      ]
+    },
+    "profile_with_story": {
+      "note": "A profile whose owner has a story (made up: profile-story-ring)",
+      "markers": [
+        {
+          "css": "main header canvas"
+        }
+      ]
+    },
+    "followers_list": {
+      "note": "Another account's followers list (recorded: followers-dialog)",
+      "markers": [
+        {
+          "css": "[role=\"dialog\"]"
+        }
+      ]
+    },
+    "unfollow_menu": {
+      "note": "The menu from the Following button (recorded: unfollow-menu)",
+      "markers": [
+        {
+          "css": "[role=\"dialog\"]"
+        }
+      ]
+    },
+    "own_followers_list": {
+      "note": "The account's own followers list (recorded: own-followers-dialog)",
+      "markers": [
+        {
+          "css": "[role=\"dialog\"] input"
+        }
+      ]
+    },
+    "story": {
+      "note": "The story viewer (made up: story-viewer)",
+      "markers": [
+        {
+          "xpath": "//textarea[starts-with(@placeholder, \"Reply to\")]"
+        },
+        {
+          "xpath": "//*[name()=\"svg\"][@aria-label=\"Pause\" or @aria-label=\"Play\"]"
+        }
+      ]
+    },
+    "conversation": {
+      "note": "A conversation in Instagram's messages (recorded: dm-thread)",
+      "markers": [
+        {
+          "css": "[contenteditable=\"true\"][role=\"textbox\"]"
+        }
+      ]
+    },
+    "try_again_later": {
+      "note": "Instagram's 'Try Again Later' warning (made up: try-again-later)",
+      "markers": [
+        {
+          "xpath": "//*[@role=\"dialog\"][contains(normalize-space(.), \"Try Again Later\")]"
+        }
+      ]
+    }
+  },
+  "elements": {
+    "username_field": {
+      "page": "login",
+      "note": "Username box on the log in page",
+      "choices": [
+        {
+          "css": "[name=\"email\"]"
+        },
+        {
+          "css": "[name=\"username\"]"
+        },
+        {
+          "css": "input[autocomplete^=\"username\"]"
+        }
+      ]
+    },
+    "password_field": {
+      "page": "login",
+      "note": "Password box on the log in page",
+      "choices": [
+        {
+          "css": "[name=\"pass\"]"
+        },
+        {
+          "css": "[name=\"password\"]"
+        },
+        {
+          "css": "input[type=\"password\"]"
+        }
+      ]
+    },
+    "login_button": {
+      "page": "login",
+      "note": "Log in button",
+      "choices": [
+        {
+          "css": "[role=\"button\"][aria-label=\"Log In\"]"
+        },
+        {
+          "xpath": "//*[self::button or @role=\"button\"][normalize-space()=\"Log in\" or normalize-space()=\"Log In\"]"
+        },
+        {
+          "css": "form button[type=\"submit\"]"
+        }
+      ]
+    },
+    "login_error": {
+      "page": "login_refused",
+      "note": "Instagram's message when it refused the password",
+      "choices": [
+        {
+          "css": "#slfErrorAlert"
+        },
+        {
+          "css": "[role=\"alert\"]"
+        }
+      ]
+    },
+    "cookie_allow": {
+      "page": "cookie_banner",
+      "note": "Allow all cookies (or Decline optional cookies) in the cookie dialog",
+      "choices": [
+        {
+          "xpath": "//button[normalize-space()=\"Allow all cookies\"]"
+        },
+        {
+          "role": "button",
+          "text": "Allow all cookies"
+        },
+        {
+          "xpath": "//*[self::button or @role=\"button\"][normalize-space()=\"Decline optional cookies\"]"
+        }
+      ]
+    },
+    "save_login_prompt": {
+      "page": "save_login",
+      "note": "The 'Save your login info?' question",
+      "choices": [
+        {
+          "xpath": "//*[normalize-space(text())=\"Save your login info?\"]"
+        }
+      ]
+    },
+    "save_login_not_now": {
+      "page": "save_login",
+      "note": "Not now on 'Save your login info?'",
+      "choices": [
+        {
+          "xpath": "//div[@role=\"button\"][normalize-space()=\"Not now\"]"
+        },
+        {
+          "xpath": "//button[normalize-space()=\"Not now\" or normalize-space()=\"Not Now\"]"
+        }
+      ]
+    },
+    "notifications_not_now": {
+      "page": "notifications",
+      "note": "Not Now on 'Turn on Notifications' (after signing in and over messages)",
+      "choices": [
+        {
+          "xpath": "//div[@role=\"dialog\"]//button[normalize-space()=\"Not Now\"]"
+        },
+        {
+          "xpath": "//*[@role=\"dialog\"]//button[normalize-space(.)=\"Not Now\"]"
+        },
+        {
+          "xpath": "//*[@role=\"dialog\"]//*[self::button or @role=\"button\"][normalize-space()=\"Not Now\" or normalize-space()=\"Not now\"]"
+        }
+      ]
+    },
+    "code_field": {
+      "page": "security_code",
+      "note": "The box for a security or two-factor code",
+      "choices": [
+        {
+          "css": "[name=\"security_code\"]"
+        },
+        {
+          "css": "[name=\"verificationCode\"]"
+        },
+        {
+          "css": "input[autocomplete=\"one-time-code\"]"
+        }
+      ]
+    },
+    "two_factor_field": {
+      "page": "two_factor",
+      "note": "The two-factor code box (tells the two-factor page from the security code page)",
+      "choices": [
+        {
+          "css": "[name=\"verificationCode\"]"
+        },
+        {
+          "css": "input[aria-label*=\"two-factor\" i]"
+        }
+      ]
+    },
+    "code_submit": {
+      "page": "security_code",
+      "note": "Confirm / Continue after typing a code",
+      "choices": [
+        {
+          "css": "[role=\"button\"][aria-label=\"Continue\"]"
+        },
+        {
+          "xpath": "//*[self::button or @role=\"button\"][normalize-space()=\"Confirm\" or normalize-space()=\"Continue\" or normalize-space()=\"Submit\"]"
+        }
+      ]
+    },
+    "own_profile_link": {
+      "page": "home",
+      "note": "The 'Profile' link in the side menu, which leads to the signed-in account",
+      "choices": [
+        {
+          "xpath": "//a[@href][.//*[normalize-space(text())=\"Profile\"]]"
+        },
+        {
+          "xpath": "//nav//a[@href][.//img[contains(@alt, \"profile picture\")]]"
+        },
+        {
+          "xpath": "(//a[@href][.//img[contains(@alt, \"'s profile picture\")]])[1]"
+        }
+      ]
+    },
+    "post_links": {
+      "page": "hashtag",
+      "note": "Posts in the grid of a hashtag or place page",
+      "choices": [
+        {
+          "css": "main a[href*=\"/p/\"], main a[href*=\"/reel/\"]"
+        },
+        {
+          "xpath": "//main//a[contains(@href, \"/p/\") or contains(@href, \"/reel/\")]"
+        },
+        {
+          "xpath": "//a[contains(@href, \"/p/\")]"
+        }
+      ]
+    },
+    "post_author": {
+      "page": "post",
+      "note": "The author's link on a post",
+      "choices": [
+        {
+          "xpath": "//main//a[@href][.//img[contains(@alt, \"'s profile picture\")]]"
+        },
+        {
+          "xpath": "//article//header//a[@href][normalize-space(.)!=\"\"]"
+        },
+        {
+          "xpath": "//main//a[@role=\"link\"][@href][normalize-space(.)!=\"\"]"
+        }
+      ]
+    },
+    "followers_link": {
+      "page": "profile",
+      "note": "'N followers' (or '1 follower') in a profile header, which opens the followers list",
+      "choices": [
+        {
+          "xpath": "//header//a[contains(normalize-space(.), \" followers\") or substring-after(normalize-space(.), \" \")=\"follower\"]"
+        },
+        {
+          "xpath": "//header//a[contains(@href, \"/followers\")][not(contains(@href, \"mutual\"))]"
+        },
+        {
+          "xpath": "//main//a[contains(normalize-space(.), \"followers\") or substring-after(normalize-space(.), \" \")=\"follower\"]"
+        }
+      ]
+    },
+    "followers_dialog": {
+      "page": "followers_list",
+      "note": "The followers list",
+      "choices": [
+        {
+          "css": "[role=\"dialog\"][aria-label=\"Followers\"]"
+        },
+        {
+          "xpath": "//*[@role=\"dialog\"][.//*[normalize-space(text())=\"Followers\"]]"
+        },
+        {
+          "css": "[role=\"dialog\"]"
+        }
+      ]
+    },
+    "dialog_people": {
+      "page": "followers_list",
+      "note": "People in the followers list (looked for inside followers_dialog)",
+      "choices": [
+        {
+          "xpath": ".//a[@role=\"link\"][@href][normalize-space(.)!=\"\"]"
+        },
+        {
+          "xpath": ".//a[@href][normalize-space(.)!=\"\"]"
+        }
+      ]
+    },
+    "profile_buttons": {
+      "page": "profile",
+      "note": "The profile's own buttons in its header: Follow, Following, Requested, Message, Edit profile. Never other accounts' Follow buttons: 'Suggested for you' (a list inside the header), highlights, posts and dialogs are left out. Instagram draws them a moment after the rest of the header, so Growly gives the first choice a few seconds before it tries a backup",
+      "choices": [
+        {
+          "css": "main header button:not(li button, article button, [role=\"dialog\"] button)"
+        },
+        {
+          "css": "main header [role=\"button\"]:not(li [role=\"button\"], article [role=\"button\"], [role=\"dialog\"] [role=\"button\"])"
+        },
+        {
+          "xpath": "//main//*[self::button or @role=\"button\"][normalize-space(.)=\"Follow\" or normalize-space(.)=\"Follow back\" or starts-with(normalize-space(.), \"Following\") or normalize-space(.)=\"Requested\" or normalize-space(.)=\"Edit profile\"][not(ancestor::li)][not(ancestor::article)][not(ancestor::*[@role=\"dialog\"])]"
+        }
+      ]
+    },
+    "warning_boxes": {
+      "page": "try_again_later",
+      "note": "Where Instagram shows its warnings ('Try Again Later' and the like)",
+      "choices": [
+        {
+          "css": "[role=\"dialog\"]"
+        },
+        {
+          "css": "[role=\"alertdialog\"]"
+        },
+        {
+          "css": "[role=\"alert\"]"
+        }
+      ]
+    },
+    "profile_posts": {
+      "page": "profile",
+      "note": "The person's recent posts in their profile grid (pinned posts left out)",
+      "choices": [
+        {
+          "css": "main a[href*=\"/p/\"]:not(:has(svg[aria-label=\"Pinned post icon\"]))"
+        },
+        {
+          "xpath": "//main//a[contains(@href, \"/p/\")][not(.//*[name()=\"svg\"][@aria-label=\"Pinned post icon\"])]"
+        },
+        {
+          "xpath": "//main//a[contains(@href, \"/p/\")]"
+        }
+      ]
+    },
+    "post_like": {
+      "page": "post",
+      "note": "The post's own Like button, next to Comment and Share",
+      "choices": [
+        {
+          "xpath": "//main//section[.//*[name()=\"svg\"][@aria-label=\"Comment\"]]//*[@role=\"button\"][.//*[name()=\"svg\"][@aria-label=\"Like\" or @aria-label=\"Unlike\"]]"
+        },
+        {
+          "xpath": "//main//*[@role=\"button\"][.//*[name()=\"svg\"][@aria-label=\"Like\" or @aria-label=\"Unlike\"][@height=\"24\"]]"
+        },
+        {
+          "xpath": "//main//*[name()=\"svg\"][@aria-label=\"Comment\"]/preceding::*[name()=\"svg\"][@aria-label=\"Like\" or @aria-label=\"Unlike\"][1]/ancestor::*[@role=\"button\"][1]"
+        }
+      ]
+    },
+    "comment_box": {
+      "page": "post",
+      "note": "The comment box under a post",
+      "choices": [
+        {
+          "css": "main form textarea[aria-label=\"Add a comment…\"]"
+        },
+        {
+          "xpath": "//main//textarea[starts-with(@placeholder, \"Add a comment\")]"
+        },
+        {
+          "css": "main form textarea"
+        }
+      ]
+    },
+    "comment_post": {
+      "page": "post",
+      "note": "Post, which appears in the comment box once something is typed",
+      "choices": [
+        {
+          "xpath": "//main//form//*[@role=\"button\"][normalize-space(.)=\"Post\"]"
+        },
+        {
+          "xpath": "//main//textarea/following::*[@role=\"button\" or self::button][normalize-space(.)=\"Post\"][1]"
+        },
+        {
+          "xpath": "//main//*[@role=\"button\" or self::button][normalize-space(.)=\"Post\"]"
+        }
+      ]
+    },
+    "my_comment": {
+      "page": "post",
+      "note": "The customer's comment once it is posted ({text}: the comment as an XPath string, {own}: their username)",
+      "params": [
+        "text",
+        "own"
+      ],
+      "choices": [
+        {
+          "xpath": "//main//*[@dir=\"auto\"][normalize-space(.)={text}][ancestor::*[.//a[@href=\"/{own}/\"]][1][not(.//textarea)]]"
+        },
+        {
+          "xpath": "//main//*[normalize-space(text())={text}][ancestor::*[.//a[@href=\"/{own}/\"]]]"
+        }
+      ]
+    },
+    "story_ring": {
+      "page": "profile_with_story",
+      "note": "The ring round the profile picture when the person has a story (highlights have rings too)",
+      "choices": [
+        {
+          "xpath": "//header//*[@role=\"button\"][canvas][.//img[contains(@alt, \"'s profile picture\")]][not(ancestor::a[contains(@href, \"/highlights/\")])]"
+        },
+        {
+          "css": "header [role=\"button\"]:has(> canvas):has(img[alt$=\"'s profile picture\"])"
+        },
+        {
+          "xpath": "//header//img[contains(@alt, \"'s profile picture\")]/ancestor::*[@role=\"button\"][1][.//canvas]"
+        }
+      ]
+    },
+    "story_viewer": {
+      "page": "story",
+      "note": "Signs that the story viewer is open",
+      "choices": [
+        {
+          "xpath": "//*[name()=\"svg\"][@aria-label=\"Pause\" or @aria-label=\"Play\"]"
+        },
+        {
+          "xpath": "//textarea[starts-with(@placeholder, \"Reply to\")]"
+        },
+        {
+          "xpath": "//section//*[name()=\"svg\"][@aria-label=\"Menu\"]"
+        }
+      ]
+    },
+    "story_like": {
+      "page": "story",
+      "note": "The story's Like button in the reply bar",
+      "choices": [
+        {
+          "xpath": "//section//*[@role=\"button\"][.//*[name()=\"svg\"][@aria-label=\"Like\" or @aria-label=\"Unlike\"]]"
+        },
+        {
+          "xpath": "//*[@role=\"button\"][.//*[name()=\"svg\"][@aria-label=\"Like\" or @aria-label=\"Unlike\"][@height=\"24\"]]"
+        },
+        {
+          "xpath": "//*[@role=\"button\" or self::button][.//*[name()=\"svg\"][@aria-label=\"Like\" or @aria-label=\"Unlike\"]]"
+        }
+      ]
+    },
+    "story_close": {
+      "page": "story",
+      "note": "Close on the story viewer",
+      "choices": [
+        {
+          "xpath": "//*[@role=\"button\"][.//*[name()=\"svg\"][@aria-label=\"Close\"]]"
+        },
+        {
+          "xpath": "//*[name()=\"svg\"][@aria-label=\"Close\"]/ancestor::*[@role=\"button\" or self::button][1]"
+        }
+      ]
+    },
+    "message_button": {
+      "page": "profile",
+      "note": "Message, next to Follow / Following in a profile header",
+      "choices": [
+        {
+          "xpath": "//header//*[@role=\"button\"][normalize-space(.)=\"Message\"]"
+        },
+        {
+          "xpath": "//header//*[self::button or @role=\"button\"][normalize-space(.)=\"Message\"]"
+        },
+        {
+          "xpath": "//main//*[self::button or @role=\"button\"][normalize-space(.)=\"Message\"]"
+        }
+      ]
+    },
+    "message_box": {
+      "page": "conversation",
+      "note": "The message box of a conversation",
+      "choices": [
+        {
+          "css": "[role=\"textbox\"][contenteditable=\"true\"][aria-placeholder^=\"Message\"]"
+        },
+        {
+          "css": "[contenteditable=\"true\"][aria-label^=\"Message\"]"
+        },
+        {
+          "css": "[role=\"textbox\"][contenteditable=\"true\"]"
+        }
+      ]
+    },
+    "send_button": {
+      "page": "conversation",
+      "note": "Send, which appears next to the message box once something is typed",
+      "choices": [
+        {
+          "xpath": "//*[@role=\"button\"][normalize-space(.)=\"Send\"]"
+        },
+        {
+          "xpath": "//*[self::button or @role=\"button\"][.//*[name()=\"svg\"][@aria-label=\"Send\"]]"
+        },
+        {
+          "xpath": "//button[normalize-space(.)=\"Send\"]"
+        }
+      ]
+    },
+    "thread_texts": {
+      "page": "conversation",
+      "note": "Texts in the conversation (its rows), to confirm a message was sent",
+      "choices": [
+        {
+          "xpath": "//*[@role=\"grid\"][starts-with(@aria-label, \"Messages in conversation\")]//*[@role=\"row\"]//*[@dir=\"auto\"][not(ancestor-or-self::*[@role=\"textbox\"])]"
+        },
+        {
+          "xpath": "//*[@data-pagelet=\"IGDMessagesList\"]//*[@dir=\"auto\"][not(ancestor-or-self::*[@role=\"textbox\"])]"
+        },
+        {
+          "xpath": "//*[@role=\"row\"]//*[@dir=\"auto\"][not(ancestor-or-self::*[@role=\"textbox\"])]"
+        }
+      ]
+    },
+    "unfollow_confirm": {
+      "page": "unfollow_menu",
+      "note": "Unfollow in the menu that opens from the Following button",
+      "choices": [
+        {
+          "xpath": "//*[@role=\"dialog\"]//*[@role=\"button\"][normalize-space(.)=\"Unfollow\"]"
+        },
+        {
+          "xpath": "//*[@role=\"dialog\"]//*[self::button or @role=\"button\"][.//*[normalize-space(text())=\"Unfollow\"]][not(.//*[@role=\"button\"])]"
+        },
+        {
+          "role": "button",
+          "text": "Unfollow"
+        }
+      ]
+    },
+    "followers_search": {
+      "page": "own_followers_list",
+      "note": "The search box at the top of the account's own followers list",
+      "choices": [
+        {
+          "css": "[role=\"dialog\"] input[aria-label=\"Search input\"]"
+        },
+        {
+          "css": "[role=\"dialog\"] input[placeholder=\"Search\"]"
+        },
+        {
+          "xpath": "//*[@role=\"dialog\"]//input[@type=\"text\"]"
+        }
+      ]
+    },
+    "profile_counts": {
+      "page": "profile",
+      "note": "The posts, followers and following counts in a profile's header, each shown as '<number> <word>' (the number's exact value is in a title attribute when Instagram shortens it, as in 12.5K); used for the daily report",
+      "choices": [
+        {
+          "xpath": "//main//header//span[substring-after(normalize-space(.), \" \")=\"posts\" or substring-after(normalize-space(.), \" \")=\"post\" or substring-after(normalize-space(.), \" \")=\"followers\" or substring-after(normalize-space(.), \" \")=\"follower\" or substring-after(normalize-space(.), \" \")=\"following\"]"
+        },
+        {
+          "xpath": "//header//*[self::a or self::li or self::div or self::span][substring-after(normalize-space(.), \" \")=\"posts\" or substring-after(normalize-space(.), \" \")=\"post\" or substring-after(normalize-space(.), \" \")=\"followers\" or substring-after(normalize-space(.), \" \")=\"follower\" or substring-after(normalize-space(.), \" \")=\"following\"]"
+        },
+        {
+          "xpath": "//main//a[contains(@href, \"/followers/\") or contains(@href, \"/following/\")]"
+        }
+      ]
+    },
+    "profile_full_name": {
+      "page": "profile",
+      "note": "The person's name in a profile's header, the first text after the username that is not a link or a button (counts such as '32,213 posts' are left out by Growly); sent to growlyapp.com's AI",
+      "choices": [
+        {
+          "xpath": "(//header//h2/following::span[@dir=\"auto\"][normalize-space()][not(ancestor::a)][not(ancestor::*[@role=\"button\"])])[1]"
+        },
+        {
+          "xpath": "//header//section//span[@dir=\"auto\"][normalize-space()][not(ancestor::a)][not(ancestor::*[@role=\"button\"])][not(.//span[@dir=\"auto\"])]"
+        }
+      ]
+    },
+    "profile_bio": {
+      "page": "profile",
+      "note": "The bio in a profile's header (Instagram makes it a role=button that expands it); sent to growlyapp.com's AI",
+      "choices": [
+        {
+          "xpath": "//header//span[@dir=\"auto\"]/div[@role=\"button\"]/span[@dir=\"auto\"]"
+        },
+        {
+          "xpath": "//header//h1/preceding-sibling::span[1]"
+        }
+      ]
+    },
+    "profile_verified": {
+      "page": "profile",
+      "note": "The blue Verified badge next to the username in a profile's header (absent for most people)",
+      "choices": [
+        {
+          "css": "header svg[aria-label=\"Verified\"]"
+        },
+        {
+          "xpath": "//header//*[name()=\"svg\"][@aria-label=\"Verified\"]"
+        },
+        {
+          "xpath": "//header//*[name()=\"svg\"][.//*[name()=\"title\"][.=\"Verified\"]]"
+        }
+      ]
+    },
+    "post_caption": {
+      "page": "post",
+      "note": "A post's caption: the text after the time it was posted (older layouts put it in an h1); sent to growlyapp.com's AI to write a comment",
+      "choices": [
+        {
+          "xpath": "(//main//time[@datetime])[1]/ancestor::div[1]/following-sibling::span[normalize-space()][1]"
+        },
+        {
+          "xpath": "//main//h1[normalize-space()]"
+        },
+        {
+          "xpath": "(//main//a[starts-with(@href, \"/explore/tags/\")])[1]/parent::span"
+        }
+      ]
+    },
+    "post_time": {
+      "page": "post",
+      "note": "When a post was shared: the first time on the post, by its caption (title 'Nov 20, 2026', datetime '2026-11-20T...'); sent to growlyapp.com's AI with the caption",
+      "choices": [
+        {
+          "xpath": "(//main//time[@datetime])[1]"
+        },
+        {
+          "css": "main time[datetime][title]"
+        },
+        {
+          "xpath": "(//time[@datetime])[1]"
+        }
+      ]
+    }
+  }
+}
