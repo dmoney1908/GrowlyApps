@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "version": "2026.11.26.3",
+  "version": "2026.11.28.1",
   "note": "Growly's screen elements on Instagram's pages: for each, its choices in order (css, xpath, or role plus visible text), first choice first. The app has these built in; a copy published as selectors-v2.json in the GrowlyApps repo is layered over them (its choices are tried first).",
   "pages": {
     "login": {
@@ -149,6 +149,17 @@
       "markers": [
         {
           "css": "[role=\"dialog\"] input"
+        }
+      ]
+    },
+    "own_following_list": {
+      "note": "The account's own Following list (recorded: own-following-dialog)",
+      "markers": [
+        {
+          "css": "[role=\"dialog\"][aria-label=\"Following\"]"
+        },
+        {
+          "xpath": "//*[@role=\"dialog\"][.//h2[normalize-space(.)=\"Following\"]]"
         }
       ]
     },
@@ -667,6 +678,36 @@
         },
         {
           "xpath": "//*[@role=\"dialog\"]//input[@type=\"text\"]"
+        }
+      ]
+    },
+    "following_link": {
+      "page": "profile",
+      "note": "'N following' in the account's own profile header, which opens its Following list (its href is '#')",
+      "choices": [
+        {
+          "xpath": "//header//a[substring-after(normalize-space(.), \" \")=\"following\"]"
+        },
+        {
+          "xpath": "//header//a[contains(@href, \"/following\")]"
+        },
+        {
+          "xpath": "//main//a[contains(normalize-space(.), \" following\")]"
+        }
+      ]
+    },
+    "following_dialog": {
+      "page": "own_following_list",
+      "note": "The account's own Following list (its people are found with dialog_people inside it)",
+      "choices": [
+        {
+          "css": "[role=\"dialog\"][aria-label=\"Following\"]"
+        },
+        {
+          "xpath": "//*[@role=\"dialog\"][.//h2[normalize-space(.)=\"Following\"]]"
+        },
+        {
+          "css": "[role=\"dialog\"]"
         }
       ]
     },
