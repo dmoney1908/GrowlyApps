@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "version": "2026.11.28.1",
+  "version": "2026.12.02.2",
   "note": "Growly's screen elements on Instagram's pages: for each, its choices in order (css, xpath, or role plus visible text), first choice first. The app has these built in; a copy published as selectors-v2.json in the GrowlyApps repo is layered over them (its choices are tried first).",
   "pages": {
     "login": {
@@ -152,6 +152,14 @@
         }
       ]
     },
+    "remove_follower_confirm": {
+      "note": "'Remove follower?' over the account's own followers list, after a row's Remove (made up: remove-follower-confirm)",
+      "markers": [
+        {
+          "xpath": "//*[@role=\"dialog\"][.//*[normalize-space(text())=\"Remove follower?\"]]"
+        }
+      ]
+    },
     "own_following_list": {
       "note": "The account's own Following list (recorded: own-following-dialog)",
       "markers": [
@@ -179,6 +187,44 @@
       "markers": [
         {
           "css": "[contenteditable=\"true\"][role=\"textbox\"]"
+        }
+      ]
+    },
+    "inbox": {
+      "note": "The direct messages inbox with an unread conversation and the Primary, General and Request tabs (recorded: dm-inbox)",
+      "markers": [
+        {
+          "css": "[role=\"tablist\"] [role=\"tab\"]"
+        },
+        {
+          "css": "[aria-label=\"Thread list\"]"
+        }
+      ]
+    },
+    "received_conversation": {
+      "note": "A conversation with a message received from another person (made up: dm-conversation)",
+      "markers": [
+        {
+          "css": "[role=\"grid\"][aria-label^=\"Messages in conversation\"]"
+        }
+      ]
+    },
+    "message_request": {
+      "note": "A message request opened from the inbox's Requests tab, with Accept in place of the message box (made up: dm-request)",
+      "markers": [
+        {
+          "xpath": "//*[@role=\"button\"][normalize-space(.)=\"Accept\"]"
+        }
+      ]
+    },
+    "own_post": {
+      "note": "One of the account's own posts with other people's comments under it (recorded: post-page, shown as the account's own)",
+      "markers": [
+        {
+          "xpath": "//main//*[@role=\"button\"][normalize-space(.)=\"Reply\"]"
+        },
+        {
+          "css": "main svg[aria-label=\"Comment\"]"
         }
       ]
     },
@@ -650,6 +696,162 @@
         }
       ]
     },
+    "inbox_rows": {
+      "page": "inbox",
+      "note": "The conversations listed in the inbox's open tab, newest first (each shows the person's name in a span with a title)",
+      "choices": [
+        {
+          "xpath": "//*[@aria-label=\"Thread list\"]//*[@role=\"button\"][.//span[@title]]"
+        },
+        {
+          "xpath": "//*[@data-pagelet=\"IGDInboxThreadListScrollableAreaPagelet\"]//*[@role=\"button\"][.//span[@title]]"
+        },
+        {
+          "xpath": "//*[@role=\"navigation\"]//*[@role=\"button\"][.//img[@height=\"56\"]]"
+        }
+      ]
+    },
+    "inbox_unread": {
+      "page": "inbox",
+      "note": "'Unread' in a conversation's row of the inbox (looked for inside one row)",
+      "choices": [
+        {
+          "xpath": ".//*[normalize-space(text())=\"Unread\"]"
+        },
+        {
+          "xpath": ".//span[@data-visualcompletion=\"ignore\"][normalize-space(.)=\"Unread\"]"
+        },
+        {
+          "xpath": ".//*[normalize-space(.)=\"Unread\"]"
+        }
+      ]
+    },
+    "inbox_tab": {
+      "page": "inbox",
+      "note": "One of the inbox's tabs ({name}: 'Primary' or 'General' as an XPath string)",
+      "params": [
+        "name"
+      ],
+      "choices": [
+        {
+          "xpath": "//*[@role=\"tablist\"]//*[@role=\"tab\"][normalize-space(.)={name}]"
+        },
+        {
+          "xpath": "//*[@role=\"tab\"][normalize-space(.)={name}]"
+        },
+        {
+          "xpath": "//*[@role=\"tab\"][.//*[normalize-space(text())={name}]]"
+        }
+      ]
+    },
+    "requests_tab": {
+      "page": "inbox",
+      "note": "The inbox's message Requests tab ('Request (1)', 'Requests')",
+      "choices": [
+        {
+          "xpath": "//*[@role=\"tablist\"]//*[@role=\"tab\"][starts-with(normalize-space(.), \"Request\")]"
+        },
+        {
+          "xpath": "//*[@role=\"tab\"][contains(normalize-space(.), \"Request\")]"
+        },
+        {
+          "xpath": "//a[starts-with(@href, \"/direct/requests\")]"
+        }
+      ]
+    },
+    "conversation_user": {
+      "page": "conversation",
+      "note": "The link to the other person's profile in an open conversation (their username is in its address)",
+      "choices": [
+        {
+          "xpath": "//a[starts-with(@aria-label, \"Open the profile page of \")]"
+        },
+        {
+          "xpath": "//a[@role=\"link\"][normalize-space(.)=\"View profile\"][starts-with(@href, \"/\")]"
+        },
+        {
+          "xpath": "//*[@role=\"grid\"][starts-with(@aria-label, \"Messages in conversation\")]//a[starts-with(@href, \"/\")][.//img]"
+        }
+      ]
+    },
+    "thread_rows": {
+      "page": "received_conversation",
+      "note": "Every row of the open conversation in order: time headings, the other person's messages and the account's own",
+      "choices": [
+        {
+          "xpath": "//*[@role=\"grid\"][starts-with(@aria-label, \"Messages in conversation\")]//*[@role=\"row\"]"
+        },
+        {
+          "xpath": "//*[@data-pagelet=\"IGDMessagesList\"]//*[@role=\"row\"]"
+        },
+        {
+          "xpath": "//*[@role=\"grid\"]//*[@role=\"row\"]"
+        }
+      ]
+    },
+    "received_messages": {
+      "page": "received_conversation",
+      "note": "The rows of the open conversation with a message from the other person ({user}: their username), which show their picture",
+      "params": [
+        "user"
+      ],
+      "choices": [
+        {
+          "xpath": "//*[@role=\"grid\"][starts-with(@aria-label, \"Messages in conversation\")]//*[@role=\"row\"][.//a[@href=\"/{user}/\"]]"
+        },
+        {
+          "xpath": "//*[@role=\"row\"][.//img[@alt=\"{user}'s profile picture\"]]"
+        },
+        {
+          "xpath": "//*[@role=\"row\"][.//a[@href=\"/{user}/\" or @href=\"/{user}\"]]"
+        }
+      ]
+    },
+    "request_accept": {
+      "page": "message_request",
+      "note": "Accept on a message request, which lets the conversation be answered",
+      "choices": [
+        {
+          "xpath": "//*[@role=\"button\"][normalize-space(.)=\"Accept\"]"
+        },
+        {
+          "xpath": "//*[self::button or @role=\"button\"][.//*[normalize-space(text())=\"Accept\"] or normalize-space(text())=\"Accept\"]"
+        },
+        {
+          "xpath": "//*[normalize-space(text())=\"Accept\"]"
+        }
+      ]
+    },
+    "post_comments": {
+      "page": "own_post",
+      "note": "The comments under the open post, one each: the nearest part of the page round a Reply button with the comment's own link (/c/<id>/, holding its time)",
+      "choices": [
+        {
+          "xpath": "//main//*[@role=\"button\"][normalize-space(.)=\"Reply\"]/ancestor::*[.//a[contains(@href, \"/c/\")]//time][1]"
+        },
+        {
+          "xpath": "//main//a[contains(@href, \"/c/\")][.//time]/ancestor::*[.//*[self::button or @role=\"button\"][normalize-space(.)=\"Reply\"]][1]"
+        },
+        {
+          "xpath": "//*[@role=\"button\"][normalize-space(.)=\"Reply\"]/ancestor::*[.//time][1]"
+        }
+      ]
+    },
+    "comment_reply": {
+      "page": "own_post",
+      "note": "Reply under one comment (looked for inside the comment), which starts the comment box with '@<the commenter> '",
+      "choices": [
+        {
+          "xpath": ".//*[@role=\"button\"][normalize-space(.)=\"Reply\"]"
+        },
+        {
+          "xpath": ".//*[self::button or @role=\"button\"][.//*[normalize-space(text())=\"Reply\"]]"
+        },
+        {
+          "xpath": ".//*[normalize-space(text())=\"Reply\"]"
+        }
+      ]
+    },
     "unfollow_confirm": {
       "page": "unfollow_menu",
       "note": "Unfollow in the menu that opens from the Following button",
@@ -678,6 +880,39 @@
         },
         {
           "xpath": "//*[@role=\"dialog\"]//input[@type=\"text\"]"
+        }
+      ]
+    },
+    "follower_remove": {
+      "page": "own_followers_list",
+      "note": "The Remove button in one person's row of the account's own followers list ({user}: their username). Every choice is held to that person's row: the nearest part of the list with a link to them and only one Remove button",
+      "params": [
+        "user"
+      ],
+      "choices": [
+        {
+          "xpath": "//*[@role=\"dialog\"]//*[@role=\"button\"][normalize-space(.)=\"Remove\"][ancestor::*[.//a[@href=\"/{user}/\"]][1][count(.//*[@role=\"button\"][normalize-space(.)=\"Remove\"])=1]]"
+        },
+        {
+          "xpath": "//*[@role=\"dialog\"]//*[self::button or @role=\"button\"][normalize-space(.)=\"Remove\"][ancestor::*[.//a[@href=\"/{user}/\" or @href=\"/{user}\"]][1][count(.//*[self::button or @role=\"button\"][normalize-space(.)=\"Remove\"])=1]]"
+        },
+        {
+          "xpath": "//*[@role=\"dialog\"]//*[normalize-space(text())=\"Remove\"][ancestor::*[.//a[@href=\"/{user}/\" or @href=\"/{user}\"]][1][count(.//*[normalize-space(text())=\"Remove\"])=1]]"
+        }
+      ]
+    },
+    "remove_follower_confirm": {
+      "page": "remove_follower_confirm",
+      "note": "Remove in Instagram's 'Remove follower?' confirm (not a row's Remove: the confirm has no search box)",
+      "choices": [
+        {
+          "xpath": "//*[@role=\"dialog\"][.//*[normalize-space(text())=\"Remove follower?\"]]//button[normalize-space(.)=\"Remove\"]"
+        },
+        {
+          "xpath": "//*[@role=\"dialog\"][not(.//input)][.//*[starts-with(normalize-space(.), \"Remove follower\")]]//*[self::button or @role=\"button\"][normalize-space(.)=\"Remove\"]"
+        },
+        {
+          "xpath": "//*[@role=\"dialog\"][not(.//input)]//button[normalize-space(.)=\"Remove\"]"
         }
       ]
     },
