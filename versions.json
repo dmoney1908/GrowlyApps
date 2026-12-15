@@ -75,13 +75,6 @@
                 "1.6.1",
                 "1.6.2"
             ]
-        },
-        "mac_arm_versions": {
-            "current_version": "1.6.2",
-            "versions": [
-                "1.6.1",
-                "1.6.2"
-            ]
         }
     }
 }
